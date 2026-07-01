@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seguro Protección Hogar BS | Flujo de retención digital</title>
+
+  <style>
+    :root {
+      --bs-blue: #006dff;
+      --bs-blue-dark: #004bb8;
+      --bs-blue-soft: #eaf3ff;
+      --bs-bg: #f6f8fb;
+      --bs-white: #ffffff;
+      --bs-text: #102033;
+      --bs-muted: #64748b;
+      --bs-border: #d7e2ef;
+      --bs-success: #008a45;
+      --bs-success-soft: #e8f7ef;
+      --bs-warning: #f59e0b;
+      --bs-warning-soft: #fff7e6;
+      --bs-danger: #d93636;
+      --bs-danger-soft: #fff0f0;
+      --shadow: 0 18px 44px rgba(16, 32, 51, 0.08);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bs-bg);
+      color: var(--bs-text);
+      line-height: 1.5;
+    }
+
+    button,
+    select {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--bs-blue);
+      color: white;
+      padding: 14px 0;
+      box-shadow: 0 4px 18px rgba(0, 109, 255, 0.22);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: white;
+      color: var(--bs-blue);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.92rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
+      padding: 28px 0 60px;
+    }
+
+    .sidebar {
+      background: var(--bs-white);
+      border: 1px solid var(--bs-border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      min-height: 720px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 24px;
+      align-self: start;
+    }
+
+    .sidebar h3 {
+      font-size: 0.95rem;
+      color: var(--bs-muted);
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .side-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 12px;
+      border-radius: 12px;
+      color: var(--bs-muted);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .side-link.active {
+      background: var(--bs-blue-soft);
+      color: var(--bs-blue);
+      font-weight: 700;
+    }
+
+    .main {
+      min-width: 0;
+    }
+
+    .breadcrumb {
+      color: var(--bs-muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .breadcrumb strong {
+      color: var(--bs-text);
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.24s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--bs-white), #eef6ff);
+      border: 1px solid var(--bs-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 30px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -70px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(0, 109, 255, 0.08);
+    }
+
+    .policy-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .policy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bs-success-soft);
+      color: var(--bs-success);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .policy-title h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      letter-spacing: -1.5px;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .policy-title p {
+      color: var(--bs-muted);
+      max-width: 720px;
+      font-size: 1.05rem;
+    }
+
+    .policy-status {
+      background: white;
+      border: 1px solid var(--bs-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      min-width: 240px;
+      box-shadow: 0 8px 20px rgba(16, 32, 51, 0.06);
+    }
+
+    .policy-status small {
+      color: var(--bs-muted);
+    }
+
+    .policy-status strong {
+      display: block;
+      font-size: 1.5rem;
+      margin-top: 4px;
+      color: var(--bs-blue);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mini-card {
+      background: white;
+      border: 1px solid var(--bs-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .mini-card span {
+      display: block;
+      color: var(--bs-muted);
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+    }
+
+    .mini-card strong {
+      font-size: 1.14rem;
+    }
+
+    .panel {
+      background: var(--bs-white);
+      border: 1px solid var(--bs-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .panel-header h2 {
+      font-size: 1.7rem;
+      letter-spacing: -0.6px;
+      margin-bottom: 6px;
+    }
+
+    .panel-header p {
+      color: var(--bs-muted);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--bs-blue);
+      color: white;
+      box-shadow: 0 10px 22px rgba(0, 109, 255, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--bs-blue-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--bs-blue);
+      border: 1px solid var(--bs-blue);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bs-blue-soft);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--bs-muted);
+      border: 1px solid transparent;
+    }
+
+    .btn-ghost:hover {
+      background: #f1f4f8;
+      color: var(--bs-text);
+    }
+
+    .btn-danger-subtle {
+      background: transparent;
+      color: #7a8796;
+      border: 1px dashed #b7c6d8;
+      font-weight: 600;
+    }
+
+    .btn-danger-subtle:hover {
+      color: var(--bs-danger);
+      border-color: var(--bs-danger);
+      background: var(--bs-danger-soft);
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .action-card {
+      border: 1px solid var(--bs-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      background: #fbfdff;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .action-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--bs-blue-soft);
+      display: grid;
+      place-items: center;
+      color: var(--bs-blue);
+      font-size: 1.25rem;
+      flex: 0 0 auto;
+    }
+
+    .action-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .action-card p {
+      color: var(--bs-muted);
+      font-size: 0.94rem;
+    }
+
+    .cancel-card {
+      border-color: #ffd2d2;
+      background: #fffafa;
+    }
+
+    .cancel-card .action-icon {
+      background: var(--bs-danger-soft);
+      color: var(--bs-danger);
+    }
+
+    .stepper {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: #edf2f7;
+      color: var(--bs-muted);
+      font-size: 0.86rem;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .step.active {
+      background: var(--bs-blue);
+      color: white;
+    }
+
+    .step.done {
+      background: var(--bs-success-soft);
+      color: var(--bs-success);
+    }
+
+    .reason-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .reason-card {
+      border: 1px solid var(--bs-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      background: #fbfdff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .reason-card:hover {
+      border-color: var(--bs-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(16, 32, 51, 0.08);
+    }
+
+    .reason-card.selected {
+      border-color: var(--bs-blue);
+      background: var(--bs-blue-soft);
+    }
+
+    .reason-icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .reason-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .reason-card p {
+      color: var(--bs-muted);
+      font-size: 0.95rem;
+    }
+
+    .info-box {
+      background: var(--bs-warning-soft);
+      border: 1px solid #ffe1a3;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      color: #755000;
+      font-size: 0.95rem;
+      margin-top: 18px;
+    }
+
+    .soft-box {
+      background: #f7faff;
+      border: 1px solid var(--bs-border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      color: var(--bs-muted);
+      font-size: 0.95rem;
+      margin-top: 18px;
+    }
+
+    .retention-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      margin-top: 20px;
+    }
+
+    .argument-card {
+      background: linear-gradient(135deg, var(--bs-blue-soft), white);
+      border: 1px solid #bfd8ff;
+      border-radius: var(--radius-xl);
+      padding: 26px;
+    }
+
+    .argument-card h3 {
+      font-size: 1.55rem;
+      letter-spacing: -0.4px;
+      margin-bottom: 12px;
+    }
+
+    .argument-card p {
+      color: var(--bs-muted);
+      margin-bottom: 18px;
+    }
+
+    .benefit-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .benefit-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: var(--bs-text);
+    }
+
+    .benefit-list li::before {
+      content: "✓";
+      color: var(--bs-success);
+      font-weight: 900;
+    }
+
+    .testimonial-card,
+    .protection-card {
+      background: white;
+      border: 1px solid var(--bs-border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+    }
+
+    .testimonial-card h4,
+    .protection-card h4 {
+      color: var(--bs-blue);
+      margin-bottom: 14px;
+    }
+
+    .stars {
+      color: #f5b301;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .quote {
+
+  border-left: 4px solid var(--bs-blue);
+  padding-left: 16px;
+  margin-bottom: 16px;
+  color: #475569;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.6;
+
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .summary-item {
+      background: #f7faff;
+      border: 1px solid var(--bs-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .summary-item small {
+      color: var(--bs-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .decision-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .competitor-box {
+      background: white;
+      border: 1px solid var(--bs-border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .competitor-box label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .select-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    select {
+      width: 100%;
+      border: 1px solid var(--bs-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      color: var(--bs-text);
+      background: white;
+      min-height: 48px;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--bs-border);
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--bs-border);
+      font-size: 0.94rem;
+    }
+
+    .comparison-table th {
+      background: #f3f7fc;
+      color: var(--bs-text);
+    }
+
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .check {
+      color: var(--bs-success);
+      font-weight: 900;
+    }
+
+    .unknown {
+      color: var(--bs-warning);
+      font-weight: 900;
+    }
+
+    .muted {
+      color: var(--bs-muted);
+    }
+
+    .offers-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 22px;
+      margin-top: 22px;
+    }
+
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .offer-card {
+      border: 2px solid var(--bs-border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .offer-card:hover {
+      border-color: var(--bs-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(16, 32, 51, 0.09);
+    }
+
+    .offer-card.recommended {
+      border-color: var(--bs-blue);
+      background: linear-gradient(135deg, #ffffff, #eef6ff);
+    }
+
+    .offer-card.selected {
+      border-color: var(--bs-success);
+      background: var(--bs-success-soft);
+    }
+
+    .recommendation-label {
+      display: inline-flex;
+      background: var(--bs-blue);
+      color: white;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .offer-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .offer-card p {
+      color: var(--bs-muted);
+      margin-bottom: 15px;
+    }
+
+    .offer-card ul,
+    .protection-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      color: var(--bs-text);
+      font-size: 0.94rem;
+    }
+
+    .offer-card li::before,
+    .protection-list li::before {
+      content: "✓";
+      color: var(--bs-success);
+      font-weight: 900;
+      margin-right: 8px;
+    }
+
+    .protection-card {
+      position: sticky;
+      top: 24px;
+      align-self: start;
+    }
+
+    .protection-highlight {
+      margin-top: 16px;
+      padding: 14px;
+      background: var(--bs-blue-soft);
+      color: var(--bs-blue);
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .continue-cancel-box {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed #b7c6d8;
+      background: #fafcff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .continue-cancel-box p {
+      color: var(--bs-muted);
+      font-size: 0.94rem;
+      max-width: 680px;
+    }
+
+    .result {
+      text-align: center;
+      padding: 24px 10px;
+    }
+
+    .result-icon {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+    }
+
+    .result-icon.success {
+      background: var(--bs-success-soft);
+      color: var(--bs-success);
+    }
+
+    .result-icon.warning {
+      background: var(--bs-warning-soft);
+      color: #ad7100;
+    }
+
+    .result h2 {
+      font-size: 2rem;
+      letter-spacing: -0.7px;
+      margin-bottom: 10px;
+    }
+
+    .result p {
+      color: var(--bs-muted);
+      max-width: 700px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .trust-card {
+      border-radius: var(--radius-md);
+      background: #f7faff;
+      border: 1px solid var(--bs-border);
+      padding: 14px;
+      text-align: left;
+    }
+
+    .trust-card strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .trust-card span {
+      color: var(--bs-muted);
+      font-size: 0.9rem;
+    }
+
+    .sticky-help {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background: white;
+      border: 1px solid var(--bs-border);
+      border-radius: 999px;
+      padding: 12px 16px;
+      box-shadow: 0 12px 34px rgba(16, 32, 51, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--bs-blue);
+      font-weight: 700;
+      z-index: 20;
+    }
+
+    @media (max-width: 980px) {
+      .layout,
+      .offers-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .policy-header,
+      .select-row {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+      }
+
+      .grid-3,
+      .summary-strip,
+      .trust-row,
+      .reason-grid,
+      .actions-grid,
+      .offers-grid,
+      .retention-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .top-actions {
+        display: none;
+      }
+
+      .policy-status {
+        width: 100%;
+      }
+
+      .sticky-help {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">BS</div>
+        <div>Banco Sabadell</div>
+      </div>
+
+      <div class="top-actions">
+        <span>Particulares</span>
+        <span>Seguros</span>
+        <span>Área cliente</span>
+        <strong>Cliente</strong>
+      </div>
+    </div>
+  </header>
+
+  <div class="container layout">
+    <aside class="sidebar">
+      <h3>Tu área privada</h3>
+      <a href="#" class="side-link">🏠 Inicio</a>
+      <a href="#" class="side-link active">🛡️ Seguros</a>
+      <a href="#" class="side-link">💳 Cuentas y tarjetas</a>
+      <a href="#" class="side-link">📄 Recibos</a>
+      <a href="#" class="side-link">⚙️ Mis gestiones</a>
+      <a href="#" class="side-link">💬 Atención al cliente</a>
+    </aside>
+
+    <main class="main">
+      <div class="breadcrumb">
+        Home Banco Sabadell &gt; Seguros &gt; Mis gestiones &gt;
+        <strong>Seguro Protección Hogar BS</strong>
+      </div>
+
+      <!-- HOME / DETALLE DEL SEGURO -->
+      <section id="homeScreen" class="screen active">
+        <div class="hero-card">
+          <div class="policy-header">
+            <div class="policy-title">
+              <div class="policy-badge">● Seguro activo</div>
+              <h1>Seguro Protección Hogar BS</h1>
+              <p>
+                Tu vivienda, tus pertenencias y tu tranquilidad protegidas frente a imprevistos.
+                Consulta tus coberturas, recibos y gestiones disponibles.
+              </p>
+            </div>
+
+            <div class="policy-status">
+              <small>Próxima renovación</small>
+              <strong>15/09/2026</strong>
+              <small>Prima anual estimada: 412,80 €</small>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="mini-card">
+              <span>Modalidad</span>
+              <strong>Completa</strong>
+            </div>
+
+            <div class="mini-card">
+              <span>Forma de pago</span>
+              <strong>Anual</strong>
+            </div>
+
+            <div class="mini-card">
+              <span>Antigüedad</span>
+              <strong>7 años</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Gestiones disponibles</h2>
+              <p>Selecciona la operación que deseas realizar sobre tu seguro.</p>
+            </div>
+          </div>
+
+          <div class="actions-grid">
+            <div class="action-card">
+              <div class="action-icon">📄</div>
+              <div>
+                <h3>Consultar documentación</h3>
+                <p>Descarga tus condiciones, recibos y certificados.</p>
+              </div>
+            </div>
+
+            <div class="action-card">
+              <div class="action-icon">💳</div>
+              <div>
+                <h3>Cambiar forma de pago</h3>
+                <p>Consulta alternativas para ordenar mejor tus recibos.</p>
+              </div>
+            </div>
+
+            <div class="action-card">
+              <div class="action-icon">🧾</div>
+              <div>
+                <h3>Modificar datos de la póliza</h3>
+                <p>Actualiza información de contacto o datos del riesgo.</p>
+              </div>
+            </div>
+
+            <div class="action-card cancel-card">
+              <div class="action-icon">⚠️</div>
+              <div>
+                <h3>Solicitar cancelación</h3>
+                <p>
+                  Antes de tramitarla, te ayudaremos a revisar alternativas
+                  para que puedas tomar la decisión con toda la información.
+                </p>
+                <br />
+                <button class="btn btn-primary" onclick="startFlow()">Solicitar cancelación</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FLUJO -->
+      <section id="flowScreen" class="screen">
+        <div class="panel">
+          <div class="stepper">
+            <div class="step active" id="step1">1. Motivo</div>
+            <div class="step" id="step2">2. Revisión</div>
+            <div class="step" id="step3">3. Alternativas</div>
+            <div class="step" id="step4">4. Confirmación</div>
+          </div>
+
+          <!-- PASO 1 -->
+          <div id="reasonStep" class="screen active">
+            <div class="panel-header">
+              <div>
+                <h2>Antes de cancelar, ¿podemos entender el motivo?</h2>
+                <p>
+                  Así podremos mostrarte la alternativa que mejor encaja con tu situación.
+                  La solicitud no se tramitará sin tu confirmación final.
+                </p>
+              </div>
+            </div>
+
+            <div class="reason-grid">
+              <div class="reason-card" onclick="selectReason('precio', event)">
+                <div class="reason-icon">💶</div>
+                <h3>Precio</h3>
+                <p>La prima actual me parece elevada o quiero pagar menos.</p>
+              </div>
+
+              <div class="reason-card" onclick="selectReason('competencia', event)">
+                <div class="reason-icon">🔎</div>
+                <h3>Competencia</h3>
+                <p>He encontrado otra oferta y estoy comparando alternativas.</p>
+              </div>
+
+              <div class="reason-card" onclick="selectReason('no_uso', event)">
+                <div class="reason-icon">📦</div>
+                <h3>No uso el seguro</h3>
+                <p>No he tenido siniestros y creo que quizá no lo necesito.</p>
+              </div>
+
+              <div class="reason-card" onclick="selectReason('mala_experiencia', event)">
+                <div class="reason-icon">😟</div>
+                <h3>Mala experiencia</h3>
+                <p>He tenido una gestión o incidencia que no ha cumplido mis expectativas.</p>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <strong>Información clara:</strong> este paso no impide cancelar.
+              Solo nos permite mostrarte opciones antes de que tomes una decisión definitiva.
+            </div>
+          </div>
+
+          <!-- PASO 2 -->
+          <div id="argumentStep" class="screen">
+            <div id="competitorSelector" class="competitor-box" style="display: none;">
+              <label for="competitorSelect">
+                ¿Con qué compañía estás valorando contratar tu nuevo seguro?
+              </label>
+
+              <div class="select-row">
+                <select id="competitorSelect" onchange="handleCompetitorChange()">
+                  <option value="">Selecciona una compañía</option>
+                  <option value="Línea Directa">Línea Directa</option>
+                  <option value="Allianz">Allianz</option>
+                  <option value="Axa">Axa</option>
+                  <option value="Mapfre">Mapfre</option>
+                  <option value="Occident">Occident</option>
+                  <option value="Mutua Madrileña">Mutua Madrileña</option>
+                </select>
+
+                <button class="btn btn-primary" id="compareBtn" onclick="showComparison()" disabled>
+                  Comparar
+                </button>
+              </div>
+
+              <div id="comparisonContainer"></div>
+            </div>
+
+            <div class="panel-header">
+              <div>
+                <h2 id="argumentTitle">Revisemos tu decisión</h2>
+                <p id="argumentIntro">
+                  Antes de continuar, te mostramos qué podrías estar dejando de tener y qué alternativa puede encajar contigo.
+                </p>
+              </div>
+            </div>
+
+            <div class="retention-grid">
+              <div class="argument-card">
+                <h3 id="argumentHeadline"></h3>
+                <p id="argumentText"></p>
+
+                <ul class="benefit-list" id="benefitList"></ul>
+
+                <div class="soft-box" id="softMessageBox"></div>
+              </div>
+
+              <div class="testimonial-card">
+                <h4 id="supportTitle">Clientes como tú valoran esta protección</h4>
+                <div class="stars">★★★★★</div>
+
+                <div class="quote" id="quoteText">
+                  “Nos ayudó a resolver una incidencia en casa sin tener que asumir un coste inesperado.”
+                </div>
+
+                <div class="summary-strip">
+                  <div class="summary-item">
+                    <small>Protección</small>
+                    <strong>Hogar y contenido</strong>
+                  </div>
+
+                  <div class="summary-item">
+                    <small>Asistencia</small>
+                    <strong>Ante imprevistos</strong>
+                  </div>
+
+                  <div class="summary-item">
+                    <small>Decisión</small>
+                    <strong>Revisada antes de cancelar</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="decision-actions">
+              <button class="btn btn-primary" onclick="keepProtectionFromArgument()">
+                Quiero mantener mi protección
+              </button>
+
+              <button class="btn btn-secondary" onclick="goToOffers()">
+                Deseo continuar cancelando
+              </button>
+
+              <button class="btn btn-ghost" onclick="goHome()">
+                Volver al detalle del seguro
+              </button>
+            </div>
+          </div>
+
+          <!-- PASO 3 -->
+          <div id="offersStep" class="screen">
+            <div class="panel-header">
+              <div>
+                <h2>Antes de cancelar, elige la opción que prefieres</h2>
+                <p>
+                  Hemos seleccionado dos alternativas según el motivo indicado.
+                  Puedes ajustar tu seguro a tu situación actual o continuar con la cancelación.
+                </p>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <strong>Tu decisión:</strong> puedes mantener tu protección con una alternativa ajustada,
+              o continuar con la cancelación si ninguna opción encaja contigo.
+            </div>
+
+            <div class="offers-layout">
+              <div>
+                <div class="offers-grid" id="offersGrid"></div>
+
+                <div class="continue-cancel-box">
+                  <p>
+                    Si ninguna alternativa encaja contigo, puedes continuar con la solicitud de cancelación.
+                    En ese caso, un agente revisará tu caso para confirmar la tramitación.
+                  </p>
+
+                  <button class="btn btn-danger-subtle" onclick="selectCancelOption()">
+                    Continuar cancelando
+                  </button>
+                </div>
+
+                <div class="decision-actions">
+                  <button class="btn btn-primary" id="confirmOfferBtn" onclick="confirmSelectedOption()" disabled>
+                    Confirmar selección
+                  </button>
+
+                  <button class="btn btn-ghost" onclick="backToArgument()">
+                    Volver
+                  </button>
+                </div>
+              </div>
+
+              <aside class="protection-card">
+                <h4>Tu protección actual</h4>
+
+                <ul class="protection-list">
+                  <li>Daños por agua</li>
+                  <li>Responsabilidad civil</li>
+                  <li>Asistencia urgente en el hogar</li>
+                  <li>Daños eléctricos</li>
+                  <li>Robo y desperfectos</li>
+                  <li>Defensa jurídica</li>
+                </ul>
+
+                <div class="protection-highlight">
+                  Llevas 7 años protegido con esta póliza.
+                </div>
+
+                <div class="soft-box">
+                  Antes de cancelar, revisa si prefieres ajustar el seguro en lugar de perder toda la protección.
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- PASO 4 -->
+          <div id="resultStep" class="screen">
+            <div class="result" id="resultContent"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="sticky-help">
+    💬 ¿Necesitas ayuda?
+  </div>
+
+  <script>
+    const reasons = {
+      precio: {
+        name: "Precio",
+        title: "Antes de decidir solo por precio, revisa qué protección mantienes",
+        intro: "Has indicado que el precio es el principal motivo de cancelación.",
+        headline: "Cancelar puede parecer un ahorro inmediato, pero también puede dejarte sin protección ante un imprevisto.",
+        text: "Podemos ayudarte a reducir el impacto económico sin que tengas que renunciar a las coberturas que ya tienes contratadas.",
+        benefits: [
+          "Mantienes protegida tu vivienda y tus pertenencias.",
+          "Evitas quedarte sin respaldo ante daños, averías o incidencias inesperadas.",
+          "Puedes revisar alternativas de pago o ajuste económico antes de cancelar."
+        ],
+        softMessage: "Antes de tomar una decisión definitiva, revisa si prefieres adaptar el seguro a tu situación actual en lugar de perder toda la protección.",
+        quote: "“Pensaba cancelar por precio, pero al revisar mis coberturas y poder fraccionar el pago, decidí continuar.”",
+        supportTitle: "Muchos clientes prefieren ajustar antes que perder protección",
+        offers: ["fraccionamiento", "descuento"]
+      },
+
+      competencia: {
+        name: "Competencia",
+        title: "Comparemos antes de decidir",
+        intro: "Has indicado que estás valorando cambiar a otra compañía.",
+        headline: "Una oferta más barata no siempre significa una protección equivalente.",
+        text: "Antes de cambiar, conviene revisar si la nueva oferta incluye las mismas coberturas, servicios y límites que ya tienes actualmente.",
+        benefits: [
+          "Comparas la decisión desde la protección, no solo desde el precio.",
+          "Evitas perder coberturas importantes por una diferencia aparente de importe.",
+          "Puedes adaptar tu seguro actual si buscas una opción más ajustada."
+        ],
+        softMessage: "Si estás comparando opciones, te recomendamos revisar primero qué incluye cada póliza. Pequeñas diferencias de cobertura pueden tener mucho impacto cuando ocurre un imprevisto.",
+        quote: "“Al comparar mi póliza actual con la nueva oferta, vi que no estaba comparando exactamente lo mismo.”",
+        supportTitle: "Clientes que comparan coberturas suelen revisar su decisión",
+        offers: ["descuento", "modalidad_basica"]
+      },
+
+      no_uso: {
+        name: "No uso",
+        title: "Que no lo hayas usado es una buena señal, no necesariamente una razón para perderlo",
+        intro: "Has indicado que no utilizas el seguro y por eso dudas de su utilidad.",
+        headline: "El valor de un seguro aparece precisamente cuando ocurre algo inesperado.",
+        text: "Es normal pensar que algo que no usamos no aporta valor. Pero en protección del hogar, el objetivo es estar cubierto ante situaciones poco frecuentes que pueden tener un coste elevado.",
+        benefits: [
+          "Mantienes respaldo ante incidencias que no puedes prever.",
+          "Puedes ajustar capitales si tu situación actual ha cambiado.",
+          "Puedes pasar a una modalidad más básica si quieres conservar solo lo esencial."
+        ],
+        softMessage: "La mayoría de incidencias en el hogar aparecen sin previo aviso. Mantener una protección ajustada puede evitar costes inesperados.",
+        quote: "“Nunca lo había usado, hasta que tuve una fuga de agua. Agradecí haberlo mantenido.”",
+        supportTitle: "La protección se valora especialmente cuando aparece el imprevisto",
+        offers: ["modalidad_basica", "reduccion_capitales"]
+      },
+
+      mala_experiencia: {
+        name: "Mala experiencia",
+        title: "Sentimos que tu experiencia no haya sido la esperada",
+        intro: "Has indicado que has tenido una mala experiencia.",
+        headline: "Antes de cancelar, queremos revisar lo ocurrido y ofrecerte una solución.",
+        text: "Entendemos que una mala experiencia puede hacerte replantear la continuidad. Por eso queremos darte una alternativa y dejar constancia de tu caso.",
+        benefits: [
+          "Registramos tu caso para su revisión.",
+          "Puedes mantener tu protección mientras aplicamos una medida correctora.",
+          "Evitamos que una experiencia puntual te deje sin cobertura de hogar."
+        ],
+        softMessage: "Tu comentario queda registrado para revisión. Antes de tomar una decisión definitiva, queremos ofrecerte una opción que pueda adaptarse mejor a tu situación.",
+        quote: "“Tuve una incidencia, pero agradecí que revisaran mi caso y me ofrecieran una solución antes de cancelar.”",
+        supportTitle: "Cuando algo no va bien, revisar la situación importa",
+        offers: ["descuento", "fraccionamiento"]
+      }
+    };
+
+    const offerCatalog = {
+      fraccionamiento: {
+        title: "Fraccionar el recibo",
+        badge: "Opción recomendada",
+        description: "Mantienes tu protección actual distribuyendo el pago en cuotas más cómodas.",
+        bullets: [
+          "Reduce el impacto económico inmediato.",
+          "No pierdes tus coberturas actuales.",
+          "Adecuado si prefieres repartir el pago."
+        ]
+      },
+
+      reduccion_capitales: {
+        title: "Reducir capitales asegurados",
+        badge: "Opción ajustada",
+        description: "Ajustamos determinados capitales para adaptar el seguro a tu necesidad actual.",
+        bullets: [
+          "Mantienes protección esencial.",
+          "Ajustas el seguro a tu situación actual.",
+          "Evitas cancelar completamente."
+        ]
+      },
+
+      descuento: {
+        title: "Aplicar descuento",
+        badge: "Opción destacada",
+        description: "Conservas tus coberturas actuales con una mejora económica en la prima.",
+        bullets: [
+          "Mantienes la modalidad actual.",
+          "Reduces el coste sin perder protección.",
+          "Permite continuar con mayor tranquilidad."
+        ]
+      },
+
+      modalidad_basica: {
+        title: "Cambiar a modalidad más básica",
+        badge: "Opción flexible",
+        description: "Pasas a una modalidad más sencilla para conservar la protección principal.",
+        bullets: [
+          "Mantienes una cobertura mínima de hogar.",
+          "Reduces el coste frente a la modalidad completa.",
+          "Evitas quedarte totalmente desprotegido."
+        ]
+      }
+    };
+
+    let selectedReason = null;
+    let selectedOption = null;
+    let selectedCompetitor = "";
+
+    function setMainScreen(screenId) {
+      document.querySelectorAll("main > .screen").forEach(screen => {
+        screen.classList.remove("active");
+      });
+
+      document.getElementById(screenId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setFlowStep(stepId) {
+      ["reasonStep", "argumentStep", "offersStep", "resultStep"].forEach(id => {
+        document.getElementById(id).classList.remove("active");
+      });
+
+      document.getElementById(stepId).classList.add("active");
+      updateStepper(stepId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateStepper(stepId) {
+      const mapping = {
+        reasonStep: 1,
+        argumentStep: 2,
+        offersStep: 3,
+        resultStep: 4
+      };
+
+      const current = mapping[stepId];
+
+      for (let i = 1; i <= 4; i++) {
+        const step = document.getElementById(`step${i}`);
+        step.classList.remove("active", "done");
+
+        if (i < current) step.classList.add("done");
+        if (i === current) step.classList.add("active");
+      }
+    }
+
+    function startFlow() {
+      selectedReason = null;
+      selectedOption = null;
+      selectedCompetitor = "";
+
+      document.querySelectorAll(".reason-card").forEach(card => {
+        card.classList.remove("selected");
+      });
+
+      document.getElementById("comparisonContainer").innerHTML = "";
+      document.getElementById("competitorSelect").value = "";
+      document.getElementById("compareBtn").disabled = true;
+
+      setMainScreen("flowScreen");
+      setFlowStep("reasonStep");
+    }
+
+    function selectReason(reasonKey, event) {
+      selectedReason = reasonKey;
+
+      document.querySelectorAll(".reason-card").forEach(card => {
+        card.classList.remove("selected");
+      });
+
+      event.currentTarget.classList.add("selected");
+
+      setTimeout(() => {
+        loadArgument();
+        setFlowStep("argumentStep");
+      }, 180);
+    }
+
+    function loadArgument() {
+      const reason = reasons[selectedReason];
+
+      document.getElementById("argumentTitle").textContent = reason.title;
+      document.getElementById("argumentIntro").textContent = reason.intro;
+      document.getElementById("argumentHeadline").textContent = reason.headline;
+      document.getElementById("argumentText").textContent = reason.text;
+      document.getElementById("softMessageBox").textContent = reason.softMessage;
+      document.getElementById("quoteText").textContent = reason.quote;
+      document.getElementById("supportTitle").textContent = reason.supportTitle;
+
+      const competitorSelector = document.getElementById("competitorSelector");
+      const comparisonContainer = document.getElementById("comparisonContainer");
+
+      if (selectedReason === "competencia") {
+        competitorSelector.style.display = "block";
+      } else {
+        competitorSelector.style.display = "none";
+        comparisonContainer.innerHTML = "";
+      }
+
+      const benefitList = document.getElementById("benefitList");
+      benefitList.innerHTML = "";
+
+      reason.benefits.forEach(benefit => {
+        const li = document.createElement("li");
+        li.textContent = benefit;
+        benefitList.appendChild(li);
+      });
+    }
+
+    function handleCompetitorChange() {
+      selectedCompetitor = document.getElementById("competitorSelect").value;
+      document.getElementById("compareBtn").disabled = !selectedCompetitor;
+      document.getElementById("comparisonContainer").innerHTML = "";
+    }
+
+    function showComparison() {
+      if (!selectedCompetitor) return;
+
+      const comparisonContainer = document.getElementById("comparisonContainer");
+
+      comparisonContainer.innerHTML = `
+        <div class="soft-box">
+          Hemos preparado una comparación orientativa para ayudarte a revisar si estás comparando
+          el mismo nivel de protección. Antes de cambiar, confirma siempre las condiciones exactas
+          de la nueva oferta.
+        </div>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Cobertura / servicio</th>
+              <th>Seguro Protección Hogar BS</th>
+              <th>${selectedCompetitor}</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Daños por agua</td>
+              <td><span class="check">✓ Incluido</span></td>
+              <td><span class="unknown">? Revisar oferta</span></td>
+            </tr>
+
+            <tr>
+              <td>Responsabilidad civil</td>
+              <td><span class="check">✓ Incluida</span></td>
+              <td><span class="unknown">? Revisar límites</span></td>
+            </tr>
+
+            <tr>
+              <td>Asistencia urgente en el hogar</td>
+              <td><span class="check">✓ Disponible</span></td>
+              <td><span class="unknown">? Revisar condiciones</span></td>
+            </tr>
+
+            <tr>
+              <td>Daños eléctricos</td>
+              <td><span class="check">✓ Incluidos</span></td>
+              <td><span class="unknown">? Revisar exclusiones</span></td>
+            </tr>
+
+            <tr>
+              <td>Robo y desperfectos</td>
+              <td><span class="check">✓ Incluidos</span></td>
+              <td><span class="unknown">? Revisar capitales</span></td>
+            </tr>
+
+            <tr>
+              <td>Defensa jurídica</td>
+              <td><span class="check">✓ Incluida</span></td>
+              <td><span class="unknown">? Revisar alcance</span></td>
+            </tr>
+
+            <tr>
+              <td>Antigüedad y relación actual</td>
+              <td><span class="check">✓ 7 años de histórico</span></td>
+              <td><span class="muted">Nueva contratación</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="info-box">
+          <strong>Antes de decidir:</strong> si buscas reducir el coste, también podemos revisar
+          opciones para ajustar tu seguro actual sin que tengas que perder toda la protección.
+        </div>
+      `;
+    }
+
+
+function keepProtectionFromArgument() {
+
+  setFlowStep("resultStep");
+
+  document.getElementById(
+    "resultContent"
+  ).innerHTML = `
+
+    <div class="result-icon success">
+      ✓
+    </div>
+
+    <h2>Gran elección</h2>
+
+    <p>
+      Nos alegra que hayas decidido mantener tu Seguro Protección Hogar BS.
+
+      Mantienes tu protección actual y podrás seguir contando con respaldo ante imprevistos en tu vivienda.
+    </p>
+
+    <div class="trust-row">
+
+      <div class="trust-card">
+        <strong>Protección mantenida</strong>
+        <span>
+          Conservas todas las coberturas actuales.
+        </span>
+      </div>
+
+      <div class="trust-card">
+        <strong>Gestión completada</strong>
+        <span>
+          No es necesario realizar ninguna otra acción.
+        </span>
+      </div>
+
+      <div class="trust-card">
+        <strong>Todo actualizado</strong>
+        <span>
+          La póliza continúa activa.
+        </span>
+      </div>
+
+    </div>
+
+    <br><br>
+
+    <div
+      style="
+        background:#eef6ff;
+        border:1px solid #bfd8ff;
+        border-radius:20px;
+        padding:24px;
+        max-width:850px;
+        margin:auto;
+      "
+    >
+
+      <span class="recommendation-label">
+        Recomendado para clientes de Hogar
+      </span>
+
+      <br><br>
+
+      <h3 style="margin-bottom:10px;">
+        ¿Ya conoces nuestro seguro de Auto?
+      </h3>
+
+      <p style="color:var(--bs-muted);">
+        Digital, simple y con una protección completa para acompañarte en cada desplazamiento.
+      </p>
+
+      <br>
+
+      <a
+        href="https://www.sabadellsegurosypensiones.com/es/particulares/seguros-coche"
+        target="_blank"
+      >
+        <button class="btn btn-primary">
+          Me interesa
+        </button>
+      </a>
+
+    </div>
+
+    <br>
+
+    <button
+      class="btn btn-secondary"
+      onclick="goHome()"
+    >
+      Volver a la Home
+    </button>
+
+  `;
+}
+    
+function goToOffers() {
+      selectedOption = null;
+      renderOffers();
+      setFlowStep("offersStep");
+    }
+
+    function renderOffers() {
+      const reason = reasons[selectedReason];
+      const offersGrid = document.getElementById("offersGrid");
+      const confirmBtn = document.getElementById("confirmOfferBtn");
+
+      offersGrid.innerHTML = "";
+      confirmBtn.disabled = true;
+
+      reason.offers.forEach((offerKey, index) => {
+        const offer = offerCatalog[offerKey];
+
+        const card = document.createElement("div");
+        card.className = "offer-card";
+
+        if (index === 0) {
+          card.classList.add("recommended");
+        }
+
+        card.onclick = () => selectOffer(offerKey, card);
+
+        card.innerHTML = `
+          <div class="recommendation-label">${offer.badge}</div>
+          <h3>${offer.title}</h3>
+          <p>${offer.description}</p>
+          <ul>
+            ${offer.bullets.map(item => `<li>${item}</li>`).join("")}
+          </ul>
+        `;
+
+        offersGrid.appendChild(card);
+      });
+    }
+
+    function selectOffer(offerKey, cardElement) {
+      selectedOption = offerKey;
+
+      document.querySelectorAll(".offer-card").forEach(card => {
+        card.classList.remove("selected");
+      });
+
+      cardElement.classList.add("selected");
+      document.getElementById("confirmOfferBtn").disabled = false;
+    }
+
+    function confirmSelectedOption() {
+      if (!selectedOption) return;
+
+      const offer = offerCatalog[selectedOption];
+
+      showResult({
+        type: "success",
+        icon: "✓",
+        title: "Enhorabuena, mantenemos tu protección",
+        text: `Has seleccionado: ${offer.title}. Iniciaremos la tramitación de esta alternativa y te mostraremos la confirmación en tu área cliente. Gracias por revisar las opciones antes de cancelar.`,
+        buttonText: "Volver a la Home",
+        action: goHome
+      });
+    }
+
+    function selectCancelOption() {
+      showResult({
+        type: "warning",
+        icon: "!",
+        title: "Lamentamos que quieras continuar con la cancelación",
+        text: "Hemos registrado tu solicitud. Un agente se pondrá en contacto contigo para revisar los datos necesarios y confirmar la tramitación de la cancelación.",
+        buttonText: "Volver a la Home",
+        action: goHome
+      });
+    }
+
+    function showResult(config) {
+      setFlowStep("resultStep");
+
+      const iconClass = config.type === "success" ? "success" : "warning";
+      const resultContent = document.getElementById("resultContent");
+
+      resultContent.innerHTML = `
+        <div class="result-icon ${iconClass}">${config.icon}</div>
+        <h2>${config.title}</h2>
+        <p>${config.text}</p>
+
+        <div class="trust-row">
+          <div class="trust-card">
+            <strong>Decisión registrada</strong>
+            <span>Hemos anotado tu preferencia en el flujo digital.</span>
+          </div>
+
+          <div class="trust-card">
+            <strong>Gestión vinculada</strong>
+            <span>La solicitud queda asociada a tu Seguro Protección Hogar BS.</span>
+          </div>
+
+          <div class="trust-card">
+            <strong>Seguimiento claro</strong>
+            <span>Podrás consultar el estado desde tu área cliente.</span>
+          </div>
+        </div>
+
+        <br /><br />
+
+        <button class="btn btn-primary" id="resultActionBtn">
+          ${config.buttonText}
+        </button>
+      `;
+
+      document.getElementById("resultActionBtn").onclick = config.action;
+    }
+
+    function backToArgument() {
+      setFlowStep("argumentStep");
+    }
+
+    function goHome() {
+      selectedReason = null;
+      selectedOption = null;
+      selectedCompetitor = "";
+
+      document.getElementById("comparisonContainer").innerHTML = "";
+      document.getElementById("competitorSelect").value = "";
+      document.getElementById("compareBtn").disabled = true;
+
+      setMainScreen("homeScreen");
+    }
+  </script>
+</body>
+</html>
